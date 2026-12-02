@@ -1,21 +1,35 @@
 ---
 import { ArrowRight, CheckCircle2, ClipboardCheck, MapPin, Users } from '@lucide/astro';
 import type { Locale } from '../i18n/config';
-import { getPath, getWhatsappUrl, t } from '../i18n/ui';
+import type { ServiceId } from '../config/contact';
+import { getPath, getWhatsappUrl, t, type Translation } from '../i18n/ui';
+
+// One template for every service landing page. Each landing maps a route to its
+// form/WhatsApp service id, its translated content, and its GA4 cta_location prefix.
+const landings = {
+  airbnbService: { serviceId: 'airbnb-cleaning', contentKey: 'airbnbLanding', analyticsPrefix: 'airbnb' },
+  villaService: { serviceId: 'villa-apartment-cleaning', contentKey: 'villaLanding', analyticsPrefix: 'villa' },
+  officeService: { serviceId: 'office-cleaning', contentKey: 'officeLanding', analyticsPrefix: 'office' }
+} as const satisfies Record<string, { serviceId: ServiceId; contentKey: keyof Translation; analyticsPrefix: string }>;
+
+export type ServiceLandingRoute = keyof typeof landings;
 
 interface Props {
   locale: Locale;
+  route: ServiceLandingRoute;
 }
 
-const { locale } = Astro.props;
+const { locale, route } = Astro.props;
+const { serviceId, contentKey, analyticsPrefix } = landings[route];
 const dict = t(locale);
-const page = dict.pages.airbnbService;
-const content = dict.airbnbLanding;
-const quoteUrl = `${getPath(locale, 'contact')}?service=airbnb-cleaning`;
+const page = dict.pages[route];
+const content = dict[contentKey];
+const quoteUrl = `${getPath(locale, 'contact')}?service=${serviceId}`;
+const whatsappUrl = getWhatsappUrl(locale, serviceId);
 const whatsappIcon = '/images/whatsapp.svg';
 ---
 
-<section class="hero-grid border-b border-brand-border/70" data-analytics-location="airbnb_hero">
+<section class="hero-grid border-b border-brand-border/70" data-analytics-location={`${analyticsPrefix}_hero`}>
   <div class="section-shell grid gap-8 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
     <div>
       <span class="eyebrow">{page.heroEyebrow}</span>
@@ -23,7 +37,7 @@ const whatsappIcon = '/images/whatsapp.svg';
       <p class="mt-5 max-w-3xl text-lg leading-8 text-brand-slate">{page.heroCopy}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a
-          href={getWhatsappUrl(locale, 'airbnb-cleaning')}
+          href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
           class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand-green px-6 py-3 text-center text-sm font-bold leading-5 text-brand-navy transition hover:bg-brand-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
@@ -49,10 +63,10 @@ const whatsappIcon = '/images/whatsapp.svg';
   </div>
 </section>
 
-<section class="section-shell section-pad" aria-labelledby="airbnb-scope-title">
+<section class="section-shell section-pad" aria-labelledby={`${analyticsPrefix}-scope-title`}>
   <div class="max-w-3xl">
     <span class="eyebrow">{page.heroEyebrow}</span>
-    <h2 id="airbnb-scope-title" class="mt-4 text-3xl font-black tracking-tight text-brand-navy sm:text-4xl">{content.scopeTitle}</h2>
+    <h2 id={`${analyticsPrefix}-scope-title`} class="mt-4 text-3xl font-black tracking-tight text-brand-navy sm:text-4xl">{content.scopeTitle}</h2>
     <p class="mt-4 text-lg leading-8 text-brand-slate">{content.scopeCopy}</p>
   </div>
   <div class="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2">
@@ -67,6 +81,30 @@ const whatsappIcon = '/images/whatsapp.svg';
     ))}
   </div>
 </section>
+
+{content.gallery && (
+  <section class="section-shell pb-16 md:pb-20" aria-labelledby={`${analyticsPrefix}-gallery-title`}>
+    <div class="max-w-3xl">
+      <h2 id={`${analyticsPrefix}-gallery-title`} class="text-3xl font-black tracking-tight text-brand-navy sm:text-4xl">{content.gallery.title}</h2>
+      <p class="mt-4 text-lg leading-8 text-brand-slate">{content.gallery.copy}</p>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {content.gallery.photos.map((photo) => (
+        <li class="overflow-hidden rounded-3xl border border-brand-border bg-brand-soft">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] h-full w-full object-cover"
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <section class="border-y border-brand-border/70 bg-brand-soft/70">
   <div class="section-shell section-pad">
@@ -107,7 +145,7 @@ const whatsappIcon = '/images/whatsapp.svg';
   </div>
 </section>
 
-<section class="section-shell pb-16 md:pb-20" data-analytics-location="airbnb_cta">
+<section class="section-shell pb-16 md:pb-20" data-analytics-location={`${analyticsPrefix}_cta`}>
   <div class="rounded-[2rem] bg-brand-navy px-6 py-10 text-white shadow-[0_22px_70px_rgba(11,47,99,0.2)] sm:px-10 lg:px-12">
     <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
       <div class="max-w-2xl">
@@ -116,7 +154,7 @@ const whatsappIcon = '/images/whatsapp.svg';
       </div>
       <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
         <a
-          href={getWhatsappUrl(locale, 'airbnb-cleaning')}
+          href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
           class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand-green px-6 py-3 text-center text-sm font-bold leading-5 text-brand-navy transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

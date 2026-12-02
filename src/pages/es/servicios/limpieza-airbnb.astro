@@ -1,5 +1,5 @@
 ---
-import AirbnbServiceLanding from '../../../components/AirbnbServiceLanding.astro';
+import ServiceLanding from '../../../components/ServiceLanding.astro';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import { t } from '../../../i18n/ui';
 
@@ -8,5 +8,5 @@ const dict = t(locale);
 ---
 
 <MainLayout title={dict.pages.airbnbService.title} description={dict.pages.airbnbService.description} locale={locale} routeKey="airbnbService">
-  <AirbnbServiceLanding locale={locale} />
+  <ServiceLanding locale={locale} route="airbnbService" />
 </MainLayout>

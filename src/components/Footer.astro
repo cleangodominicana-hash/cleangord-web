@@ -16,6 +16,7 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const privacyLabel = locale === 'es' ? 'Política de privacidad' : 'Privacy policy';
 const whatsappIcon = '/images/whatsapp.svg';
+const socialLabels: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
 ---
 
 <footer class="mt-16 bg-brand-navy text-white" data-analytics-location="footer">
@@ -23,7 +24,7 @@ const whatsappIcon = '/images/whatsapp.svg';
     <div class="space-y-5">
       <div>
         <p class="text-3xl font-black tracking-tight">
-          Clean<span class="text-brand-green">Go</span>
+          Clean <span class="text-brand-green">GO</span>
         </p>
         <p class="mt-2 max-w-sm text-sm leading-6 text-white/75">
           {dict.description}
@@ -36,7 +37,7 @@ const whatsappIcon = '/images/whatsapp.svg';
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={name === 'facebook' ? 'Facebook' : 'Instagram'}
+            aria-label={socialLabels[name] ?? name}
             class="inline-flex items-center justify-center rounded-full border border-white/15 p-2 hover:text-brand-green"
           >
             <ExternalLink class="h-4 w-4 shrink-0" />

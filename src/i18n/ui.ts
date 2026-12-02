@@ -9,6 +9,25 @@ export type ServiceItem = {
   icon: string;
 };
 
+export type ServiceLandingContent = {
+  audienceTitle: string;
+  audienceCopy: string;
+  scopeTitle: string;
+  scopeCopy: string;
+  scopeItems: { title: string; copy: string }[];
+  // Only real work photos belong here; omit the gallery when none are available.
+  gallery?: { title: string; copy: string; photos: { src: string; alt: string }[] };
+  coordinationTitle: string;
+  coordinationCopy: string;
+  coordinationSteps: { title: string; copy: string }[];
+  additionalTitle: string;
+  additionalCopy: string;
+  coverageTitle: string;
+  coverageCopy: string;
+  finalTitle: string;
+  finalCopy: string;
+};
+
 export type Translation = {
   localeName: string;
   brandSuffix: string;
@@ -85,22 +104,9 @@ export type Translation = {
     title: string;
     copy: string;
   };
-  airbnbLanding: {
-    audienceTitle: string;
-    audienceCopy: string;
-    scopeTitle: string;
-    scopeCopy: string;
-    scopeItems: { title: string; copy: string }[];
-    coordinationTitle: string;
-    coordinationCopy: string;
-    coordinationSteps: { title: string; copy: string }[];
-    additionalTitle: string;
-    additionalCopy: string;
-    coverageTitle: string;
-    coverageCopy: string;
-    finalTitle: string;
-    finalCopy: string;
-  };
+  airbnbLanding: ServiceLandingContent;
+  villaLanding: ServiceLandingContent;
+  officeLanding: ServiceLandingContent;
   contact: {
     title: string;
     copy: string;
@@ -145,8 +151,9 @@ export const siteSettings = {
   },
   areas: ["Punta Cana", "Bávaro", "Cap Cana", "Verón"],
   social: {
-    facebook: "#",
-    instagram: "#",
+    instagram: "https://www.instagram.com/cleangord/",
+    facebook: "https://www.facebook.com/people/Clean-Go-Punta-Cana/61589121790624/",
+    tiktok: "https://www.tiktok.com/@cleangord",
   },
 } as const;
 
@@ -164,7 +171,7 @@ export const dictionaries: Record<Locale, Translation> = {
     accessibility: { skipToContent: "Skip to content", menu: "Toggle navigation menu", logo: "Clean GO Punta Cana logo" },
     footer: {
       navigation: "Navigation", coverage: "Coverage", contact: "Contact",
-      copyright: "© 2026 CleanGo. All rights reserved.",
+      copyright: "© 2026 Clean GO. All rights reserved.",
       schedule: siteSettings.schedule, address: siteSettings.address,
     },
     nav: [
@@ -209,8 +216,8 @@ export const dictionaries: Record<Locale, Translation> = {
       detailsLabel: "Service details",
     },
     services: [
-      { title: "Airbnb & Vacation Rental Cleaning", summary: "Professional cleaning and careful presentation for vacation rentals, including hotel-style beds, property condition updates, and supply or laundry coordination when requested.", description: "Complete cleaning of bedrooms, bathrooms, kitchens, floors, and windows, with hotel-style bed presentation and careful property organization. When requested, we can document the property's condition, report issues, restock supplies, and coordinate laundry.", imageAlt: "Clean and prepared vacation rental bedroom with a hotel-style bed", icon: "🛏️" },
-      { title: "Villa & Apartment Cleaning", summary: "One-time or recurring cleaning for villas, apartments, and private homes, with optional ventilation, visual inspections, and photo updates during longer absences.", description: "One-time or recurring cleaning for owners, residents, and property managers, covering bathrooms, kitchens, bedrooms, floors, windows, and surfaces. Visits during longer absences can also include ventilation, a basic visual inspection, and photo updates.", imageAlt: "Clean and well-presented interior of a modern villa or apartment", icon: "🏡" },
+      { title: "Airbnb & Vacation Rental Cleaning", summary: "Professional cleaning and careful presentation for vacation rentals, including hotel-style beds, property condition updates, and supply or laundry coordination when requested.", description: "Complete cleaning of bedrooms, bathrooms, kitchens, floors, and windows, with hotel-style bed presentation and careful property organization. When requested, we can document the property's condition, report issues, restock supplies, and coordinate laundry.", imageAlt: "Bed prepared for guests with white pillows and a throw folded into a bow", icon: "🛏️" },
+      { title: "Villa & Apartment Cleaning", summary: "One-time or recurring cleaning for villas, apartments, and private homes, with optional ventilation, visual inspections, and photo updates during longer absences.", description: "One-time or recurring cleaning for owners, residents, and property managers, covering bathrooms, kitchens, bedrooms, floors, windows, and surfaces. Visits during longer absences can also include ventilation, a basic visual inspection, and photo updates.", imageAlt: "Clean bedroom with a made bed and wooden furniture", icon: "🏡" },
       { title: "Post-Construction Cleaning", summary: "Detailed cleaning after construction or renovation, focused on dust, floors, windows, bathrooms, surfaces, and light residue to prepare the property for use.", description: "Cleaning for newly built or renovated properties, focused on construction dust, floors, windows, bathrooms, surfaces, and light debris so the space is ready to occupy. Cement residue treatment and floor polishing are evaluated according to each surface.", imageAlt: "Professional cleaning of a property after construction or renovation", icon: "✨" },
       { title: "Common Area Cleaning", summary: "Cleaning for hallways, stairs, elevators, parking areas, and shared spaces in residential communities, condominiums, and buildings, with recurring visits available.", description: "Cleaning for residential communities, condominiums, and buildings, including hallways, stairs, elevators, parking areas, circulation spaces, and shared areas around pools. Recurring visits can be arranged according to the property's needs.", imageAlt: "Clean common area in a residential building", icon: "🏢" },
       { title: "Office Cleaning", summary: "Cleaning options for offices and shared workspaces, covering surfaces, floors, bathrooms, windows, and common areas according to the needs of each space.", description: "Cleaning support available for evaluation for offices and shared workspaces, including surfaces, floors, bathrooms, windows, and common areas. Contact us to discuss the space, preferred schedule, and service requirements.", imageAlt: "Clean, organized, and professional office workspace", icon: "🧹" },
@@ -288,6 +295,16 @@ export const dictionaries: Record<Locale, Translation> = {
         { title: "Property checks and reports", copy: "Visual inspection and communication of issues identified during the service, with follow-up photos or videos when included in the agreed coordination." },
         { title: "Supplies by agreement", copy: "Restocking of agreed property supplies when the owner or manager has arranged the required inventory and instructions." },
       ],
+      gallery: {
+        title: "Properties prepared by our team",
+        copy: "Real photos from properties serviced by Clean GO.",
+        photos: [
+          { src: "/images/work/airbnb-cama-preparada.webp", alt: "Made bed with white pillows and a throw folded into a bow" },
+          { src: "/images/work/airbnb-dormitorio-toallas.webp", alt: "Bedroom with a made bed, grey throw, and rolled towels for guests" },
+          { src: "/images/work/airbnb-bano.webp", alt: "Clean bathroom with a white vanity and toilet" },
+          { src: "/images/work/airbnb-sala.webp", alt: "Tidy living area with a light sofa and a patterned accent wall" },
+        ],
+      },
       coordinationTitle: "A clear coordination process",
       coordinationCopy: "We define the practical details before service so the cleaning team can follow the property's instructions.",
       coordinationSteps: [
@@ -301,6 +318,66 @@ export const dictionaries: Record<Locale, Translation> = {
       coverageCopy: "We serve properties in Punta Cana, Bávaro, Cap Cana, Verón, and the nearby areas covered by Clean GO. Share the residential complex or location so we can confirm coordination.",
       finalTitle: "Request an Airbnb cleaning quote",
       finalCopy: "Tell us about the property, location, and preferred date or frequency. You can contact us on WhatsApp or use the quote form.",
+    },
+    villaLanding: {
+      audienceTitle: "For owners, residents, and property managers",
+      audienceCopy: "We clean villas, apartments, and private homes, whether you live in the property, visit it a few times a year, or manage it for someone else. Each quote reflects the size, condition, and agreed scope.",
+      scopeTitle: "What can be included",
+      scopeCopy: "The scope is agreed before the visit according to the property and how often it is used.",
+      scopeItems: [
+        { title: "Bedrooms and living areas", copy: "Dusting, surfaces, floors, and organization of bedrooms, living rooms, and dining areas." },
+        { title: "Kitchens and bathrooms", copy: "Cleaning of counters, sinks, fixtures, showers, toilets, and exterior surfaces of appliances." },
+        { title: "One-time or recurring visits", copy: "A single cleaning before an arrival or an event, or recurring visits on an agreed schedule." },
+        { title: "Visits during longer absences", copy: "When agreed, visits can include ventilation, a basic visual inspection, and photo updates for owners who are away." },
+      ],
+      gallery: {
+        title: "Properties prepared by our team",
+        copy: "Real photos from villas and apartments serviced by Clean GO.",
+        photos: [
+          { src: "/images/work/villa-sala.webp", alt: "Bright living room with a sectional sofa, red cushions, and a wooden coffee table" },
+          { src: "/images/work/villa-comedor.webp", alt: "Clean dining area with a wooden table and upholstered chairs" },
+          { src: "/images/work/villa-cocina.webp", alt: "Kitchen with stainless steel appliances and a clean granite counter" },
+          { src: "/images/work/villa-bano.webp", alt: "Clean bathroom with a glass shower screen" },
+        ],
+      },
+      coordinationTitle: "How we coordinate the service",
+      coordinationCopy: "We confirm the practical details first so the visit matches what the property needs.",
+      coordinationSteps: [
+        { title: "1. Share the property details", copy: "Tell us the location, property type, number of bedrooms and bathrooms, and preferred date or frequency." },
+        { title: "2. Confirm the scope", copy: "We review priorities, access, and any additional services that need a separate quote." },
+        { title: "3. Coordinate the visit", copy: "The team follows the agreed instructions, and we communicate any relevant issues identified at the property." },
+      ],
+      additionalTitle: "Additional services are quoted separately",
+      additionalCopy: "Deep cleaning, post-construction cleaning, laundry, upholstery and mattress care, and other extraordinary tasks are not automatically included. We confirm their scope and availability for each request.",
+      coverageTitle: "Coverage for villas and apartments",
+      coverageCopy: "We serve properties in Punta Cana, Bávaro, Cap Cana, Verón, and the nearby areas covered by Clean GO. Share the residential complex or location so we can confirm coordination.",
+      finalTitle: "Request a villa or apartment cleaning quote",
+      finalCopy: "Tell us about the property, location, and preferred date or frequency. You can contact us on WhatsApp or use the quote form.",
+    },
+    officeLanding: {
+      audienceTitle: "For businesses, offices, and shared workspaces",
+      audienceCopy: "We review each workspace before quoting: its size, how it is used, the preferred schedule, and the areas that need attention. Each quote reflects the agreed scope.",
+      scopeTitle: "What can be included",
+      scopeCopy: "The scope is defined after reviewing the space and how it is used day to day.",
+      scopeItems: [
+        { title: "Workstations and surfaces", copy: "Dusting and cleaning of desks, tables, shelves, and accessible surfaces." },
+        { title: "Floors and windows", copy: "Sweeping and mopping of floors, plus cleaning of interior glass and windows within reach." },
+        { title: "Bathrooms and kitchenettes", copy: "Cleaning of toilets, sinks, counters, and shared kitchen or break areas." },
+        { title: "Reception and shared areas", copy: "Cleaning of entrances, reception, meeting rooms, and hallways inside the office." },
+      ],
+      coordinationTitle: "How we coordinate the service",
+      coordinationCopy: "We review the space first so the scope and schedule fit how your team works.",
+      coordinationSteps: [
+        { title: "1. Share the workspace details", copy: "Tell us the location, approximate size, number of bathrooms, and preferred schedule or frequency." },
+        { title: "2. Confirm the scope", copy: "We review priorities, access, the preferred schedule, and any additional services that need a separate quote." },
+        { title: "3. Coordinate the visits", copy: "The team follows the agreed instructions, and we communicate any relevant issues identified during the service." },
+      ],
+      additionalTitle: "Additional services are quoted separately",
+      additionalCopy: "Deep cleaning, post-construction cleaning, upholstery care, and other extraordinary tasks are not automatically included. We confirm their scope and availability for each request.",
+      coverageTitle: "Coverage for offices",
+      coverageCopy: "We serve workspaces in Punta Cana, Bávaro, Cap Cana, Verón, and the nearby areas covered by Clean GO. Share the location so we can confirm coordination.",
+      finalTitle: "Request an office cleaning quote",
+      finalCopy: "Tell us about the workspace, location, and preferred schedule or frequency. You can contact us on WhatsApp or use the quote form.",
     },
     contact: {
       title: "Let’s talk about your property",
@@ -329,7 +406,7 @@ export const dictionaries: Record<Locale, Translation> = {
     },
     pages: {
       home: {
-        title: "CleanGo | Professional Cleaning Services in Punta Cana",
+        title: "Clean GO | Professional Cleaning Services in Punta Cana",
         description: "Professional cleaning services in Punta Cana for Airbnb, villas, apartments, and property care.",
         heroEyebrow: "Punta Cana cleaning services",
         heroTitle: "Professional cleaning services for Airbnb, villas, and apartments in Punta Cana",
@@ -349,22 +426,36 @@ export const dictionaries: Record<Locale, Translation> = {
         heroTitle: "Airbnb cleaning services in Punta Cana",
         heroCopy: "Cleaning and guest-ready preparation between reservations, coordinated with owners and property managers according to each property's needs.",
       },
+      villaService: {
+        title: "Villa & Apartment Cleaning in Punta Cana | Clean GO",
+        description: "One-time or recurring cleaning for villas and apartments in Punta Cana, Bávaro, and Cap Cana, including visits during longer owner absences.",
+        heroEyebrow: "Villa & apartment cleaning",
+        heroTitle: "Villa and apartment cleaning in Punta Cana",
+        heroCopy: "One-time or recurring cleaning for owners, residents, and property managers, coordinated around how each property is used.",
+      },
+      officeService: {
+        title: "Office Cleaning in Punta Cana | Clean GO",
+        description: "Office and workspace cleaning in Punta Cana and Bávaro: surfaces, floors, bathrooms, windows, and shared areas, with schedules agreed for each space.",
+        heroEyebrow: "Office cleaning",
+        heroTitle: "Office cleaning in Punta Cana",
+        heroCopy: "Cleaning for offices and shared workspaces, with the scope, schedule, and frequency agreed after reviewing each space.",
+      },
       coverage: {
-        title: "Coverage in Punta Cana | CleanGo",
+        title: "Coverage in Punta Cana | Clean GO",
         description: "Local cleaning coverage in Punta Cana, Bávaro, Cap Cana, and Verón for Airbnb, villas, apartments, and property care.",
         heroEyebrow: "Coverage",
         heroTitle: "Local cleaning coverage in Punta Cana and nearby areas",
         heroCopy: "We focus on strategic areas to offer faster response times, easier scheduling, and a better client experience.",
       },
       about: {
-        title: "About CleanGo | Punta Cana Cleaning Company",
-        description: "Learn about CleanGo and our approach to trusted cleaning services for Airbnb, villas, apartments, and property care in Punta Cana.",
+        title: "About Clean GO | Punta Cana Cleaning Company",
+        description: "Learn about Clean GO and our approach to trusted cleaning services for Airbnb, villas, apartments, and property care in Punta Cana.",
         heroEyebrow: "About us",
         heroTitle: "A local brand built to give owners and hosts peace of mind",
-        heroCopy: "CleanGo was created to help every property look cleaner, feel cared for, and project confidence from the first impression.",
+        heroCopy: "Clean GO was created to help every property look cleaner, feel cared for, and project confidence from the first impression.",
       },
       contact: {
-        title: "Contact CleanGo | Punta Cana Cleaning Services",
+        title: "Contact Clean GO | Punta Cana Cleaning Services",
         description: "Contact Clean GO to request a tailored quote for residential, vacation rental, or property cleaning services in Punta Cana.",
         heroEyebrow: "Contact",
         heroTitle: "Tell us about your property",
@@ -388,7 +479,7 @@ export const dictionaries: Record<Locale, Translation> = {
     accessibility: { skipToContent: "Saltar al contenido", menu: "Abrir o cerrar el menú de navegación", logo: "Logotipo de Clean GO Punta Cana" },
     footer: {
       navigation: "Navegación", coverage: "Cobertura", contact: "Contacto",
-      copyright: "© 2026 CleanGo. Todos los derechos reservados.",
+      copyright: "© 2026 Clean GO. Todos los derechos reservados.",
       schedule: "Lun - Dom: 7:00 a. m. - 7:00 p. m.", address: "Punta Cana, República Dominicana",
     },
     nav: [
@@ -433,8 +524,8 @@ export const dictionaries: Record<Locale, Translation> = {
       detailsLabel: "Detalles del servicio",
     },
     services: [
-      { title: "Limpieza de Airbnb y Alquileres Vacacionales", summary: "Limpieza profesional y presentación cuidada de alojamientos vacacionales, incluyendo camas estilo hotelero, documentación del inmueble y coordinación de insumos o lavandería cuando se solicite.", description: "Limpieza completa de habitaciones, baños, cocina, pisos y cristales, con preparación de camas estilo hotelero y cuidado de la presentación. Cuando se solicita, podemos documentar el estado de la propiedad, comunicar incidencias, reponer insumos y coordinar la lavandería.", imageAlt: "Habitación limpia y preparada para alquiler vacacional con cama estilo hotelero", icon: "🛏️" },
-      { title: "Limpieza de Villas y Apartamentos", summary: "Limpiezas puntuales o recurrentes para villas, apartamentos y viviendas particulares, con ventilación, inspección visual y documentación fotográfica opcionales durante ausencias prolongadas.", description: "Limpiezas puntuales o recurrentes para propietarios, residentes y administradores, incluyendo baños, cocina, habitaciones, pisos, cristales y superficies. Durante ausencias prolongadas, las visitas también pueden incluir ventilación, inspección visual básica y documentación fotográfica.", imageAlt: "Interior limpio y bien presentado de una villa o apartamento moderno", icon: "🏡" },
+      { title: "Limpieza de Airbnb y Alquileres Vacacionales", summary: "Limpieza profesional y presentación cuidada de alojamientos vacacionales, incluyendo camas estilo hotelero, documentación del inmueble y coordinación de insumos o lavandería cuando se solicite.", description: "Limpieza completa de habitaciones, baños, cocina, pisos y cristales, con preparación de camas estilo hotelero y cuidado de la presentación. Cuando se solicita, podemos documentar el estado de la propiedad, comunicar incidencias, reponer insumos y coordinar la lavandería.", imageAlt: "Cama preparada para huéspedes con almohadas blancas y una manta doblada en forma de lazo", icon: "🛏️" },
+      { title: "Limpieza de Villas y Apartamentos", summary: "Limpiezas puntuales o recurrentes para villas, apartamentos y viviendas particulares, con ventilación, inspección visual y documentación fotográfica opcionales durante ausencias prolongadas.", description: "Limpiezas puntuales o recurrentes para propietarios, residentes y administradores, incluyendo baños, cocina, habitaciones, pisos, cristales y superficies. Durante ausencias prolongadas, las visitas también pueden incluir ventilación, inspección visual básica y documentación fotográfica.", imageAlt: "Habitación limpia con la cama hecha y muebles de madera", icon: "🏡" },
       { title: "Limpieza Postobra", summary: "Limpieza detallada después de construcciones o remodelaciones, enfocada en polvo, pisos, cristales, baños, superficies y residuos ligeros para preparar la propiedad.", description: "Limpieza para propiedades recién construidas o remodeladas, enfocada en polvo de construcción, pisos, cristales, baños, superficies y residuos ligeros para dejar el espacio preparado para habitar. Los restos de cemento y el pulido se evalúan según cada superficie.", imageAlt: "Limpieza profesional de una propiedad después de construcción o remodelación", icon: "✨" },
       { title: "Limpieza de Áreas Comunes", summary: "Limpieza de pasillos, escaleras, ascensores, parqueos y espacios compartidos en residenciales, condominios y edificios, con posibilidad de coordinar visitas periódicas.", description: "Limpieza para residenciales, condominios y edificios, incluyendo pasillos, escaleras, ascensores, parqueos, zonas de circulación y espacios compartidos alrededor de piscinas. Las visitas periódicas se coordinan según las necesidades del inmueble.", imageAlt: "Área común limpia en un edificio residencial", icon: "🏢" },
       { title: "Limpieza de Oficinas", summary: "Opciones de limpieza para oficinas y espacios de trabajo, incluyendo superficies, pisos, baños, cristales y áreas comunes según las necesidades de cada espacio.", description: "Servicio disponible para evaluación en oficinas y espacios de trabajo compartidos, con limpieza de superficies, pisos, baños, cristales y áreas comunes. Contáctanos para conversar sobre el espacio, el horario preferido y los requisitos del servicio.", imageAlt: "Espacio de oficina limpio, organizado y profesional", icon: "🧹" },
@@ -512,6 +603,16 @@ export const dictionaries: Record<Locale, Translation> = {
         { title: "Inspección y reportes", copy: "Inspección visual y comunicación de incidencias detectadas durante el servicio, con fotografías o videos de seguimiento cuando formen parte de la coordinación acordada." },
         { title: "Insumos según acuerdo", copy: "Reposición de los insumos acordados cuando el propietario o administrador haya coordinado el inventario y las instrucciones necesarias." },
       ],
+      gallery: {
+        title: "Propiedades preparadas por nuestro equipo",
+        copy: "Fotos reales de propiedades atendidas por Clean GO.",
+        photos: [
+          { src: "/images/work/airbnb-cama-preparada.webp", alt: "Cama preparada con almohadas blancas y una manta doblada en forma de lazo" },
+          { src: "/images/work/airbnb-dormitorio-toallas.webp", alt: "Habitación con la cama hecha, manta gris y toallas enrolladas para los huéspedes" },
+          { src: "/images/work/airbnb-bano.webp", alt: "Baño limpio con lavamanos blanco e inodoro" },
+          { src: "/images/work/airbnb-sala.webp", alt: "Sala ordenada con sofá claro y pared decorativa" },
+        ],
+      },
       coordinationTitle: "Un proceso de coordinación claro",
       coordinationCopy: "Definimos los detalles prácticos antes del servicio para que el equipo pueda seguir las instrucciones de la propiedad.",
       coordinationSteps: [
@@ -525,6 +626,66 @@ export const dictionaries: Record<Locale, Translation> = {
       coverageCopy: "Atendemos propiedades en Punta Cana, Bávaro, Cap Cana, Verón y zonas cercanas dentro de la cobertura de Clean GO. Comparte el residencial o la ubicación para confirmar la coordinación.",
       finalTitle: "Solicita una cotización de limpieza Airbnb",
       finalCopy: "Cuéntanos sobre la propiedad, su ubicación y la fecha o frecuencia que necesitas. Puedes escribirnos por WhatsApp o utilizar el formulario.",
+    },
+    villaLanding: {
+      audienceTitle: "Para propietarios, residentes y administradores",
+      audienceCopy: "Limpiamos villas, apartamentos y viviendas particulares, tanto si vives en la propiedad como si la visitas pocas veces al año o la administras para otra persona. Cada cotización considera el tamaño, el estado y el alcance acordado.",
+      scopeTitle: "Qué puede incluir el servicio",
+      scopeCopy: "El alcance se acuerda antes de la visita según la propiedad y la frecuencia con que se utiliza.",
+      scopeItems: [
+        { title: "Habitaciones y áreas de estar", copy: "Limpieza de polvo, superficies y pisos, y organización de habitaciones, salas y comedores." },
+        { title: "Cocina y baños", copy: "Limpieza de encimeras, fregaderos, grifería, duchas, inodoros y superficies exteriores de los electrodomésticos." },
+        { title: "Visitas puntuales o recurrentes", copy: "Una limpieza antes de una llegada o un evento, o visitas recurrentes con la frecuencia acordada." },
+        { title: "Visitas durante ausencias prolongadas", copy: "Cuando se acuerda, las visitas pueden incluir ventilación, inspección visual básica y fotografías de seguimiento para propietarios que están fuera." },
+      ],
+      gallery: {
+        title: "Propiedades preparadas por nuestro equipo",
+        copy: "Fotos reales de villas y apartamentos atendidos por Clean GO.",
+        photos: [
+          { src: "/images/work/villa-sala.webp", alt: "Sala luminosa con sofá seccional, cojines rojos y mesa de centro de madera" },
+          { src: "/images/work/villa-comedor.webp", alt: "Comedor limpio con mesa de madera y sillas tapizadas" },
+          { src: "/images/work/villa-cocina.webp", alt: "Cocina con electrodomésticos de acero inoxidable y encimera de granito limpia" },
+          { src: "/images/work/villa-bano.webp", alt: "Baño limpio con mampara de cristal" },
+        ],
+      },
+      coordinationTitle: "Cómo coordinamos el servicio",
+      coordinationCopy: "Primero confirmamos los detalles prácticos para que la visita responda a lo que necesita la propiedad.",
+      coordinationSteps: [
+        { title: "1. Comparte los datos de la propiedad", copy: "Indica la ubicación, el tipo de propiedad, la cantidad de habitaciones y baños, y la fecha o frecuencia." },
+        { title: "2. Confirmamos el alcance", copy: "Revisamos prioridades, acceso y los servicios adicionales que deban cotizarse por separado." },
+        { title: "3. Coordinamos la visita", copy: "El equipo sigue las instrucciones acordadas y comunicamos las incidencias relevantes detectadas en la propiedad." },
+      ],
+      additionalTitle: "Los servicios adicionales se cotizan por separado",
+      additionalCopy: "La limpieza profunda, la limpieza postobra, la lavandería, el cuidado de tapicerías y colchones, y otras tareas extraordinarias no están incluidos automáticamente. Confirmamos su alcance y disponibilidad en cada solicitud.",
+      coverageTitle: "Cobertura para villas y apartamentos",
+      coverageCopy: "Atendemos propiedades en Punta Cana, Bávaro, Cap Cana, Verón y zonas cercanas dentro de la cobertura de Clean GO. Comparte el residencial o la ubicación para confirmar la coordinación.",
+      finalTitle: "Solicita una cotización de limpieza de villa o apartamento",
+      finalCopy: "Cuéntanos sobre la propiedad, su ubicación y la fecha o frecuencia que necesitas. Puedes escribirnos por WhatsApp o utilizar el formulario.",
+    },
+    officeLanding: {
+      audienceTitle: "Para empresas, oficinas y espacios de trabajo",
+      audienceCopy: "Revisamos cada espacio antes de cotizar: su tamaño, cómo se utiliza, el horario preferido y las áreas que necesitan atención. Cada cotización refleja el alcance acordado.",
+      scopeTitle: "Qué puede incluir el servicio",
+      scopeCopy: "El alcance se define después de revisar el espacio y su uso diario.",
+      scopeItems: [
+        { title: "Puestos de trabajo y superficies", copy: "Limpieza de polvo y superficies en escritorios, mesas, estanterías y zonas accesibles." },
+        { title: "Pisos y cristales", copy: "Barrido y trapeado de pisos, y limpieza de cristales y ventanas interiores al alcance." },
+        { title: "Baños y cocinetas", copy: "Limpieza de inodoros, lavamanos, encimeras y áreas compartidas de cocina o descanso." },
+        { title: "Recepción y áreas compartidas", copy: "Limpieza de entradas, recepción, salas de reuniones y pasillos dentro de la oficina." },
+      ],
+      coordinationTitle: "Cómo coordinamos el servicio",
+      coordinationCopy: "Primero revisamos el espacio para que el alcance y el horario se adapten a la forma de trabajar de tu equipo.",
+      coordinationSteps: [
+        { title: "1. Comparte los datos del espacio", copy: "Indica la ubicación, el tamaño aproximado, la cantidad de baños y el horario o la frecuencia que prefieres." },
+        { title: "2. Confirmamos el alcance", copy: "Revisamos prioridades, acceso, horario preferido y los servicios adicionales que deban cotizarse por separado." },
+        { title: "3. Coordinamos las visitas", copy: "El equipo sigue las instrucciones acordadas y comunicamos las incidencias relevantes detectadas durante el servicio." },
+      ],
+      additionalTitle: "Los servicios adicionales se cotizan por separado",
+      additionalCopy: "La limpieza profunda, la limpieza postobra, el cuidado de tapicerías y otras tareas extraordinarias no están incluidos automáticamente. Confirmamos su alcance y disponibilidad en cada solicitud.",
+      coverageTitle: "Cobertura para oficinas",
+      coverageCopy: "Atendemos espacios de trabajo en Punta Cana, Bávaro, Cap Cana, Verón y zonas cercanas dentro de la cobertura de Clean GO. Comparte la ubicación para confirmar la coordinación.",
+      finalTitle: "Solicita una cotización de limpieza de oficinas",
+      finalCopy: "Cuéntanos sobre el espacio, su ubicación y el horario o la frecuencia que necesitas. Puedes escribirnos por WhatsApp o utilizar el formulario.",
     },
     contact: {
       title: "Hablemos de tu propiedad",
@@ -553,7 +714,7 @@ export const dictionaries: Record<Locale, Translation> = {
     },
     pages: {
       home: {
-        title: "CleanGo | Limpieza profesional en Punta Cana",
+        title: "Clean GO | Limpieza profesional en Punta Cana",
         description: "Servicios de limpieza profesional en Punta Cana para Airbnb, villas, apartamentos y cuidado general de propiedades.",
         heroEyebrow: "Servicios de limpieza en Punta Cana",
         heroTitle: "Limpieza profesional para Airbnb, villas y apartamentos en Punta Cana",
@@ -573,22 +734,36 @@ export const dictionaries: Record<Locale, Translation> = {
         heroTitle: "Limpieza de Airbnb en Punta Cana",
         heroCopy: "Limpieza y preparación entre reservas, coordinada con propietarios y administradores según las necesidades de cada alojamiento.",
       },
+      villaService: {
+        title: "Limpieza de villas y apartamentos en Punta Cana | Clean GO",
+        description: "Limpieza puntual o recurrente de villas y apartamentos en Punta Cana, Bávaro y Cap Cana, incluidas visitas durante ausencias prolongadas del propietario.",
+        heroEyebrow: "Limpieza de villas y apartamentos",
+        heroTitle: "Limpieza de villas y apartamentos en Punta Cana",
+        heroCopy: "Limpiezas puntuales o recurrentes para propietarios, residentes y administradores, coordinadas según el uso de cada propiedad.",
+      },
+      officeService: {
+        title: "Limpieza de oficinas en Punta Cana | Clean GO",
+        description: "Limpieza de oficinas y espacios de trabajo en Punta Cana y Bávaro: superficies, pisos, baños, cristales y áreas compartidas, con horarios acordados para cada espacio.",
+        heroEyebrow: "Limpieza de oficinas",
+        heroTitle: "Limpieza de oficinas en Punta Cana",
+        heroCopy: "Limpieza para oficinas y espacios de trabajo compartidos, con alcance, horario y frecuencia acordados después de revisar cada espacio.",
+      },
       coverage: {
-        title: "Cobertura en Punta Cana | CleanGo",
+        title: "Cobertura en Punta Cana | Clean GO",
         description: "Cobertura local de limpieza en Punta Cana, Bávaro, Cap Cana y Verón para Airbnb, villas, apartamentos y propiedades.",
         heroEyebrow: "Cobertura",
         heroTitle: "Cobertura local de limpieza en Punta Cana y zonas cercanas",
         heroCopy: "Nos enfocamos en zonas estratégicas para ofrecer mejor tiempo de respuesta, coordinación sencilla y una experiencia superior.",
       },
       about: {
-        title: "Sobre CleanGo | Empresa de limpieza en Punta Cana",
-        description: "Conoce CleanGo y nuestro enfoque de limpieza confiable para Airbnb, villas, apartamentos y cuidado de propiedades en Punta Cana.",
+        title: "Sobre Clean GO | Empresa de limpieza en Punta Cana",
+        description: "Conoce Clean GO y nuestro enfoque de limpieza confiable para Airbnb, villas, apartamentos y cuidado de propiedades en Punta Cana.",
         heroEyebrow: "Nosotros",
         heroTitle: "Una marca local creada para dar tranquilidad a propietarios y anfitriones",
-        heroCopy: "CleanGo nace para ayudar a que cada propiedad se vea más limpia, mejor cuidada y más confiable desde la primera impresión.",
+        heroCopy: "Clean GO nace para ayudar a que cada propiedad se vea más limpia, mejor cuidada y más confiable desde la primera impresión.",
       },
       contact: {
-        title: "Contacto CleanGo | Limpieza en Punta Cana",
+        title: "Contacto Clean GO | Limpieza en Punta Cana",
         description: "Contacta a Clean GO para solicitar una cotización personalizada de limpieza residencial, vacacional o de propiedades en Punta Cana.",
         heroEyebrow: "Contacto",
         heroTitle: "Cuéntanos sobre tu propiedad",
@@ -622,6 +797,10 @@ const serviceWhatsappMessages: Partial<Record<ServiceId, Record<Locale, string>>
   "villa-apartment-cleaning": {
     en: "Hello, Clean GO. I'd like a villa or apartment cleaning quote.\n\nArea or residential complex:\nApproximate date:",
     es: "Hola, Clean GO. Quisiera cotizar limpieza de villa o apartamento.\n\nZona o residencial:\nFecha aproximada:"
+  },
+  "office-cleaning": {
+    en: "Hello, Clean GO. I'd like an office cleaning quote.\n\nArea or building:\nApproximate size:\nPreferred schedule or frequency:",
+    es: "Hola, Clean GO. Quisiera cotizar limpieza de oficina.\n\nZona o edificio:\nTamaño aproximado:\nHorario o frecuencia preferida:"
   }
 };
 

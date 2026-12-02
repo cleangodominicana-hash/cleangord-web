@@ -1,0 +1,12 @@
+---
+import ServiceLanding from '../../../components/ServiceLanding.astro';
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { t } from '../../../i18n/ui';
+
+const locale = 'es';
+const dict = t(locale);
+---
+
+<MainLayout title={dict.pages.officeService.title} description={dict.pages.officeService.description} locale={locale} routeKey="officeService">
+  <ServiceLanding locale={locale} route="officeService" />
+</MainLayout>
