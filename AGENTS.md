@@ -6,6 +6,16 @@ Sitio web comercial de **Clean GO Punta Cana**, empresa de servicios de limpieza
 
 Communicate with the project owner **in English**, clearly and briefly. Do not invent business details, reviews, completed work, availability, pricing, photo permissions, metrics, or test results.
 
+## Informacion de la empresa
+
+- _Nombre comercial:_ Clean GO Punta Cana
+
+# Redes Sociales
+
+-Instagram: https://www.instagrsam.com/cleangord?jplx=Y3FsdjU0Nm9rc3Fs
+-Facebook: https://www.facebook.com/share/1CrfQRnhJ3/
+-TikTok: https://www.tiktok.com/@cleangord?is_from_webapp=1&sender_device=pc
+
 ## Stack y entorno
 
 - **Astro 6**, **Tailwind CSS**, **TypeScript** y Node.js.

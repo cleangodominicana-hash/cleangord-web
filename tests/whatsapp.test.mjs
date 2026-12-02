@@ -38,7 +38,7 @@ test('preloaded whatsapp messages are localized, quote-oriented, and percent-enc
   assert.match(en, /%0A%0A/);
 });
 
-test('service-specific whatsapp messages cover airbnb and villas, general otherwise', () => {
+test('service-specific whatsapp messages cover airbnb, villas, and offices, general otherwise', () => {
   const esAirbnb = new URL(getWhatsappUrl('es', 'airbnb-cleaning')).searchParams.get('text');
   const enAirbnb = new URL(getWhatsappUrl('en', 'airbnb-cleaning')).searchParams.get('text');
   const esVilla = new URL(getWhatsappUrl('es', 'villa-apartment-cleaning')).searchParams.get('text');
@@ -51,11 +51,19 @@ test('service-specific whatsapp messages cover airbnb and villas, general otherw
     assert.match(text, /Fecha aproximada:|Approximate date:/);
     assert.ok(text.length <= 300, 'service messages stay short');
   }
-  // Services without a dedicated message keep the general quote prompt.
   const esOffice = new URL(getWhatsappUrl('es', 'office-cleaning')).searchParams.get('text');
   const enOffice = new URL(getWhatsappUrl('en', 'office-cleaning')).searchParams.get('text');
-  assert.equal(esOffice, new URL(getWhatsappUrl('es')).searchParams.get('text'));
-  assert.equal(enOffice, new URL(getWhatsappUrl('en')).searchParams.get('text'));
+  assert.match(esOffice, /limpieza de oficina/);
+  assert.match(enOffice, /office cleaning quote/);
+  for (const text of [esOffice, enOffice]) {
+    assert.match(text, /Horario o frecuencia preferida:|Preferred schedule or frequency:/);
+    assert.ok(text.length <= 300, 'service messages stay short');
+  }
+  // Services without a dedicated message keep the general quote prompt.
+  const esCommon = new URL(getWhatsappUrl('es', 'common-area-cleaning')).searchParams.get('text');
+  const enCommon = new URL(getWhatsappUrl('en', 'common-area-cleaning')).searchParams.get('text');
+  assert.equal(esCommon, new URL(getWhatsappUrl('es')).searchParams.get('text'));
+  assert.equal(enCommon, new URL(getWhatsappUrl('en')).searchParams.get('text'));
   assert.equal(getWhatsappUrl('es', undefined), getWhatsappUrl('es'));
 });
 

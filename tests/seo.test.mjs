@@ -58,6 +58,8 @@ test('FAQPage JSON-LD is limited to home pages that render the visible FAQ', asy
   const otherPages = [
     'src/pages/services.astro', 'src/pages/es/servicios.astro',
     'src/pages/services/airbnb-cleaning.astro', 'src/pages/es/servicios/limpieza-airbnb.astro',
+    'src/pages/services/villa-apartment-cleaning.astro', 'src/pages/es/servicios/limpieza-villas-apartamentos.astro',
+    'src/pages/services/office-cleaning.astro', 'src/pages/es/servicios/limpieza-oficinas.astro',
     'src/pages/coverage.astro', 'src/pages/es/cobertura.astro',
     'src/pages/about.astro', 'src/pages/es/nosotros.astro',
     'src/pages/contact.astro', 'src/pages/es/contacto.astro',
@@ -75,7 +77,7 @@ test('built pages expose parseable JSON-LD with matching visible content', async
   } catch {
     return t.skip('dist not built');
   }
-  assert.equal(files.length, 14, 'fourteen built pages');
+  assert.equal(files.length, 18, 'eighteen built pages');
 
   for (const relative of files) {
     const normalized = relative.split('\\').join('/');
@@ -115,4 +117,28 @@ test('built pages expose parseable JSON-LD with matching visible content', async
       assert.equal(faqPages.length, 0, `${normalized} has no FAQ section, so no FAQPage`);
     }
   }
+});
+
+test('brand name is consistent and social profiles feed the footer and sameAs', async () => {
+  const [ui, header, footer, seo] = await Promise.all([
+    source('src/i18n/ui.ts'),
+    source('src/components/Header.astro'),
+    source('src/components/Footer.astro'),
+    source('src/utils/seo.ts')
+  ]);
+  assert.equal(siteSettings.fullName, 'Clean GO Punta Cana');
+  for (const file of [ui, header, footer]) assert.doesNotMatch(file, /CleanGo|Clean<span[^>]*>Go</);
+
+  assert.deepEqual(Object.keys(siteSettings.social).sort(), ['facebook', 'instagram', 'tiktok']);
+  for (const url of Object.values(siteSettings.social)) {
+    assert.equal(new URL(url).protocol, 'https:');
+    assert.equal(new URL(url).search, '', 'no tracking parameters in profile URLs');
+  }
+  assert.match(new URL(siteSettings.social.instagram).hostname, /^www\.instagram\.com$/);
+  assert.match(new URL(siteSettings.social.tiktok).hostname, /^www\.tiktok\.com$/);
+  assert.doesNotMatch(siteSettings.social.facebook, /\/share\//, 'use the canonical page URL, not a share redirect');
+
+  assert.match(seo, /sameAs: socialLinks\.map/);
+  assert.match(footer, /socialLinks\.map/);
+  assert.match(footer, /tiktok: 'TikTok'/);
 });
